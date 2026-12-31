@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>《水巷灯火》70集电影级有声小说 · 微信在线连播</title>
+<style>
+  :root {
+    --bg: #0e1015;
+    --card: #171a22;
+    --card-active: #202533;
+    --gold: #d9b06c;
+    --gold-dim: rgba(217,176,108,0.22);
+    --text: #f0ece3;
+    --sub: #9ea3b0;
+    --line: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding-bottom: 152px;
+  }
+  .hero {
+    position: relative; padding: 20px 16px 16px;
+    background: linear-gradient(180deg, #1d1a16 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-top { display: flex; gap: 14px; align-items: center; }
+  .hero-cover {
+    width: 82px; height: 108px; border-radius: 10px; object-fit: cover;
+    border: 1px solid var(--gold-dim); box-shadow: 0 8px 24px rgba(0,0,0,0.55); flex-shrink: 0;
+  }
+  .hero-title { font-size: 21px; font-weight: 700; color: var(--gold); letter-spacing: 1px; margin: 0 0 6px; }
+  .hero-sub { font-size: 12px; color: var(--sub); line-height: 1.5; margin: 0 0 8px; }
+  .badge {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px;
+    background: var(--gold-dim); color: var(--gold); margin-right: 6px;
+  }
+  .now-box {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+  }
+  .now-ep { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .now-golden { font-size: 12px; color: var(--gold); font-style: italic; line-height: 1.5; }
+  .now-summary { font-size: 12px; color: var(--sub); line-height: 1.55; margin-top: 6px; }
+  .filters {
+    display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 8px;
+    scrollbar-width: none; position: sticky; top: 0; background: rgba(14,16,21,0.95);
+    backdrop-filter: blur(10px); z-index: 10; border-bottom: 1px solid var(--line);
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0; padding: 6px 13px; border-radius: 99px; font-size: 12px;
+    background: var(--card); color: var(--sub); border: 1px solid var(--line); cursor: pointer;
+  }
+  .tab.active { background: var(--gold); color: #16130d; font-weight: 600; border-color: var(--gold); }
+  .list { padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .item {
+    display: flex; gap: 12px; align-items: center; padding: 10px 12px;
+    border-radius: 12px; background: var(--card); border: 1px solid transparent; cursor: pointer;
+  }
+  .item.playing { background: var(--card-active); border-color: var(--gold-dim); }
+  .ep-num {
+    width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--gold); flex-shrink: 0;
+  }
+  .item.playing .ep-num { background: var(--gold); color: #16130d; }
+  .ep-info { flex: 1; min-width: 0; }
+  .ep-t { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ep-m { font-size: 11px; color: var(--sub); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ep-state { font-size: 11px; color: var(--gold); flex-shrink: 0; }
+  .player {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 99;
+    background: rgba(20,23,31,0.97); backdrop-filter: blur(16px);
+    border-top: 1px solid var(--gold-dim);
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .p-title { font-size: 13px; font-weight: 600; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72%; }
+  .p-time { font-size: 11px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  input[type=range] {
+    width: 100%; accent-color: var(--gold); height: 4px; margin: 4px 0 10px;
+  }
+  .controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .btn {
+    background: rgba(255,255,255,0.07); color: var(--text); border: none;
+    border-radius: 10px; padding: 8px 11px; font-size: 12px; cursor: pointer;
+  }
+  .btn.play {
+    background: var(--gold); color: #16130d; font-weight: 700;
+    padding: 9px 22px; font-size: 14px; border-radius: 99px;
+  }
+  .btn.on { color: var(--gold); border: 1px solid var(--gold-dim); }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-top">
+      <img id="heroCover" class="hero-cover" src="covers/SET_01_waterlane.jpg" alt="水巷灯火">
+      <div>
+        <h1 class="hero-title">《水巷灯火》</h1>
+        <p class="hero-sub">1908–1966 泉州百年海商家族史诗 · 70集完整电影级有声小说</p>
+        <span class="badge">70集全本</span>
+        <span class="badge">3D环绕 · 真实BBC音效</span>
+        <span class="badge">自动连播</span>
+      </div>
+    </div>
+    <div class="now-box">
+      <div class="now-ep" id="nowEp">正在加载剧集列表…</div>
+      <div class="now-golden" id="nowGolden"></div>
+      <div class="now-summary" id="nowSummary"></div>
+    </div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="tab active" data-range="1-70">全70集</button>
+    <button class="tab" data-range="1-10">第1–10集</button>
+    <button class="tab" data-range="11-20">第11–20集</button>
+    <button class="tab" data-range="21-30">第21–30集</button>
+    <button class="tab" data-range="31-40">第31–40集</button>
+    <button class="tab" data-range="41-50">第41–50集</button>
+    <button class="tab" data-range="51-60">第51–60集</button>
+    <button class="tab" data-range="61-70">第61–70集</button>
+  </div>
+
+  <div class="list" id="epList"></div>
+
+  <div class="player">
+    <div class="p-top">
+      <div class="p-title" id="pTitle">请选择剧集开始收听</div>
+      <div class="p-time" id="pTime">00:00 / 00:00</div>
+    </div>
+    <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
+    <div class="controls">
+      <button class="btn" id="btnPrev">上一集</button>
+      <button class="btn" id="btnBack15">-15s</button>
+      <button class="btn play" id="btnPlay">▶ 播放</button>
+      <button class="btn" id="btnFwd15">+15s</button>
+      <button class="btn" id="btnNext">下一集</button>
+      <button class="btn on" id="btnSpeed">1.0x</button>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata" playsinline webkit-playsinline></audio>
+
+<script>
+const audio = document.getElementById('audio');
+const epList = document.getElementById('epList');
+const seekBar = document.getElementById('seekBar');
+const pTitle = document.getElementById('pTitle');
+const pTime = document.getElementById('pTime');
+const btnPlay = document.getElementById('btnPlay');
+const btnSpeed = document.getElementById('btnSpeed');
+const heroCover = document.getElementById('heroCover');
+const nowEp = document.getElementById('nowEp');
+const nowGolden = document.getElementById('nowGolden');
+const nowSummary = document.getElementById('nowSummary');
+
+let episodes = [];
+let curIdx = 0;
+let curRange = [1, 70];
+const speeds = [1.0, 1.25, 1.5, 0.85];
+let speedIdx = 0;
+
+function fmt(sec) {
+  if (!isFinite(sec)) return '00:00';
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem('sxdh_idx', String(curIdx));
+    localStorage.setItem('sxdh_time_' + curIdx, String(Math.floor(audio.currentTime || 0)));
+  } catch(e) {}
+}
+
+function renderList() {
+  epList.innerHTML = '';
+  episodes.forEach((ep, idx) => {
+    if (ep.ep < curRange[0] || ep.ep > curRange[1]) return;
+    const div = document.createElement('div');
+    div.className = 'item' + (idx === curIdx ? ' playing' : '');
+    div.innerHTML = `
+      <div class="ep-num">${ep.code.replace('EP','')}</div>
+      <div class="ep-info">
+        <div class="ep-t">${ep.code} · ${ep.title}</div>
+        <div class="ep-m">${ep.year ? ep.year + '年 · ' : ''}${ep.scene}</div>
+      </div>
+      <div class="ep-state">${idx === curIdx ? (audio.paused ? '已选' : '播放中') : ''}</div>
+    `;
+    div.onclick = () => loadEpisode(idx, true);
+    epList.appendChild(div);
+  });
+}
+
+function loadEpisode(idx, autoplay = true, resumeSec = 0) {
+  if (idx < 0 || idx >= episodes.length) return;
+  curIdx = idx;
+  const ep = episodes[idx];
+  audio.src = ep.audio;
+  audio.playbackRate = speeds[speedIdx];
+  heroCover.src = ep.cover;
+  nowEp.textContent = `${ep.code}《${ep.title}》${ep.year ? ' · ' + ep.year + '年' : ''}`;
+  nowGolden.textContent = ep.golden ? '「' + ep.golden + '」' : '';
+  nowSummary.textContent = ep.summary || '';
+  pTitle.textContent = `${ep.code} · ${ep.title}`;
+  if (resumeSec > 3) {
+    audio.addEventListener('loadedmetadata', function onMeta() {
+      audio.removeEventListener('loadedmetadata', onMeta);
+      if (resumeSec < audio.duration - 5) audio.currentTime = resumeSec;
+    });
+  }
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: `${ep.code} ${ep.title}`,
+      artist: '《水巷灯火》电影级有声小说',
+      album: '全70集珍藏版',
+      artwork: [{ src: ep.cover, sizes: '512x512', type: 'image/jpeg' }]
+    });
+    navigator.mediaSession.setActionHandler('previoustrack', () => loadEpisode(curIdx - 1, true));
+    navigator.mediaSession.setActionHandler('nexttrack', () => loadEpisode(curIdx + 1, true));
+  }
+  saveProgress();
+  renderList();
+  if (autoplay) {
+    const p = audio.play();
+    if (p) p.catch(() => {});
+  }
+}
+
+audio.addEventListener('play', () => { btnPlay.textContent = '⏸ 暂停'; renderList(); });
+audio.addEventListener('pause', () => { btnPlay.textContent = '▶ 播放'; saveProgress(); renderList(); });
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) {
+    seekBar.value = (audio.currentTime / audio.duration) * 100;
+    pTime.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+    if (Math.floor(audio.currentTime) % 5 === 0) saveProgress();
+  }
+});
+audio.addEventListener('ended', () => {
+  if (curIdx + 1 < episodes.length) {
+    loadEpisode(curIdx + 1, true, 0);
+  }
+});
+
+seekBar.addEventListener('input', () => {
+  if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
+});
+btnPlay.onclick = () => audio.paused ? audio.play() : audio.pause();
+document.getElementById('btnPrev').onclick = () => loadEpisode(curIdx - 1, true);
+document.getElementById('btnNext').onclick = () => loadEpisode(curIdx + 1, true);
+document.getElementById('btnBack15').onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 15); };
+document.getElementById('btnFwd15').onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); };
+btnSpeed.onclick = () => {
+  speedIdx = (speedIdx + 1) % speeds.length;
+  audio.playbackRate = speeds[speedIdx];
+  btnSpeed.textContent = speeds[speedIdx] + 'x';
+};
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curRange = btn.dataset.range.split('-').map(Number);
+    renderList();
+  };
+});
+
+fetch('episodes.json').then(r => r.json()).then(data => {
+  episodes = data;
+  const savedIdx = parseInt(localStorage.getItem('sxdh_idx') || '0', 10);
+  const savedTime = parseInt(localStorage.getItem('sxdh_time_' + savedIdx) || '0', 10);
+  loadEpisode(isNaN(savedIdx) ? 0 : Math.min(savedIdx, episodes.length - 1), false, savedTime);
+});
+</script>
+</body>
+</html>
